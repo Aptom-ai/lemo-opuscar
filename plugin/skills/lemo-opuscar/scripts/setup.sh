@@ -8,7 +8,8 @@
 # The library is a sparse clone of the main branch: guides, core/ tools and every STYLE.md. Big assets: tools/fetch.sh.
 # LEMO_OPUSCAR_HOME = where the library lives (default: the clone you stand in, else ~/lemo-opuscar).
 set -e
-REPO=${LEMO_OPUSCAR_REPO:-https://github.com/lemomo-ai/lemo-opuscar.git}
+REPO=${LEMO_OPUSCAR_REPO:-https://github.com/Aptom-ai/lemo-opuscar.git}
+# Aptom fork: the library is pinned. It is updated only when LEMO_OPUSCAR_UPDATE=1 is set.
 
 # 1. Which library: $LEMO_OPUSCAR_HOME, else the clone we are standing in, else ~/lemo-opuscar
 is_lib() { [ -f "$1/AGENTS.md" ] && [ -d "$1/core/render" ]; }
@@ -29,7 +30,9 @@ apply_sparse() {
   sparse set --no-cone "$@" 2>/dev/null || git -C "$LIB" sparse-checkout disable || true
 }
 
-if [ "$(git -C "$LIB" config --get lemo.managed 2>/dev/null)" = true ]; then
+if [ "$(git -C "$LIB" config --get lemo.managed 2>/dev/null)" = true ] && [ "${LEMO_OPUSCAR_UPDATE:-0}" != 1 ]; then
+  :  # pinned: keep the local copy as it is
+elif [ "$(git -C "$LIB" config --get lemo.managed 2>/dev/null)" = true ]; then
   # our own clone (nothing of the user's lives in it): match main, whatever happened upstream
   [ "$(git -C "$LIB" remote get-url origin 2>/dev/null)" = "$REPO" ] || git -C "$LIB" remote set-url origin "$REPO"
   if err=$(git -C "$LIB" fetch --quiet --depth 1 origin main 2>&1 && git -C "$LIB" reset --quiet --hard FETCH_HEAD 2>&1); then apply_sparse
