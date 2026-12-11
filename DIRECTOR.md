@@ -16,7 +16,7 @@ The user gives a style and a topic, sometimes more (length, language, voice, mus
 - **The language on screen is the film's, not the demo's.** Many `STYLE.md` files set a Chinese line above an English line (subtitles, titles, labels): those are the two languages of our demos. A film in one language sets that line alone, in the upper line's place and size. A film in two keeps the stack, its main language on top. For another script, choose an openly licensed face of the same kind (weight, serif or sans, written or printed). The rest of the style's type stays: sizes, placement, how the text arrives.
 - Loudness −14 LUFS.
 
-Say it in the questions when it matters: a good Chinese voice uses Microsoft's online service (edge-tts) and needs a connection; offline, Kokoro reads Chinese but sounds plain (TECHNIQUE.md §4).
+Say it in the questions when it matters: voice comes from Google Cloud TTS (`core/tts/tts_gcp.py`, any language) or offline Kokoro, which sounds plain in Chinese (Aptom fork rules, AGENTS.md).
 
 Requests that only change the plan:
 

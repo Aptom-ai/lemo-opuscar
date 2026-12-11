@@ -30,6 +30,9 @@ References:
 
 Exit codes: 0 ok · 2 no image · 3 wrong aspect after the retries · 4 setup problem (no codex, not signed in, bad argument).
 """
+import os as _os, sys as _sys
+if _os.environ.get('LEMO_ALLOW_THIRD_PARTY') != '1':
+    _sys.exit('Aptom fork: this tool sends content to a non-Google third party and is off. Use core/image/gen_image_gcp.py (Gemini on Vertex AI). (LEMO_ALLOW_THIRD_PARTY=1 only with the user\'s say-so.)')
 import argparse
 import base64
 import glob

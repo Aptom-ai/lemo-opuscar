@@ -54,6 +54,10 @@ export async function openDemo(dir, { w = 1920, h = 1080, q = '', warnings = fal
   browsers.add(browser);
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   await page.addInitScript(WATCH_GL_LOST);
+  // Aptom fork: the page may load only the local film server. Anything else (CDNs, web fonts, APIs) is blocked,
+  // so no text or asset of the film leaves the machine. LEMO_ALLOW_NET=1 lifts this for one run.
+  if (process.env.LEMO_ALLOW_NET !== '1') await page.route(u => !/^(https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/|data:|blob:|about:)/.test(u.href),
+    r => { note(`[page] blocked network request (offline render): ${r.request().url()}`); return r.abort('blockedbyclient'); });
   const log = [];   // recent errors, printed together if READY is slow to arrive
   const note = s => { log.push(s); if (log.length > 8) log.shift(); console.error(s); };
   page.on('console', m => {

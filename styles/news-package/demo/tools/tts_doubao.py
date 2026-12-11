@@ -12,6 +12,9 @@ outputs as core/tts/tts.py, so core/tts/asr_check.py works on them. Each line is
 
 Usage: python3 tts_doubao.py lines.json out_dir [--speaker zh_male_m191_uranus_bigtts] [ids …]
 """
+import os as _os, sys as _sys
+if _os.environ.get('LEMO_ALLOW_THIRD_PARTY') != '1':
+    _sys.exit('Aptom fork: this tool sends content to a non-Google third party and is off. Use core/tts/tts_gcp.py (Google Cloud TTS). (LEMO_ALLOW_THIRD_PARTY=1 only with the user\'s say-so.)')
 import argparse, base64, hashlib, json, os, subprocess, sys, urllib.request, uuid
 import numpy as np
 

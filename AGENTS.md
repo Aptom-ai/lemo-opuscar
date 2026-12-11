@@ -10,6 +10,14 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 | Directing: story, sound, rhythm, camera, maps, checks, delivery | [`DIRECTOR.md`](DIRECTOR.md) |
 | Building: install, pages, voice, music, mix | [`TECHNIQUE.md`](TECHNIQUE.md) |
 | Tool commands and flags | [`core/README.md`](core/README.md) |
+
+> **Aptom fork rules (these override anything below).** Content may leave this machine only to Google Cloud.
+> - Voice: `core/tts/tts_gcp.py lines.json out/` (Google Cloud TTS; default voice `en-IN-Chirp3-HD-Charon`). Same input and outputs as `tts.py`. Kokoro (`tts.py`, offline) is also allowed. `tts_zh.py` (Microsoft edge-tts) and the Doubao TTS in demos are not used.
+> - Images (styles marked ✦): `core/image/gen_image_gcp.py` (Gemini on Vertex AI), with the same flags as `gen_image.py`. The Codex CLI is not used.
+> - Fonts: download font files from github.com/google/fonts only. Never call the Google Fonts CSS API (fonts.googleapis.com), which receives the film's text.
+> - Rendering is offline: the renderer blocks every request that is not to the local film server (`LEMO_ALLOW_NET=1` lifts this, only with the user's say-so). Self-host every script, font and asset.
+> - Data sources (maps, archives, satellite) are downloads only; tell the user which ones before you fetch.
+> - The library is pinned: `setup.sh` does not update it unless `LEMO_OPUSCAR_UPDATE=1` is set.
 | The user wants to change a style and keep it as their own, or make their own style from a blank page, or names a style in `~/lemo-my-styles/` | [`MY-STYLES.md`](MY-STYLES.md) |
 | Adding a style to the library (owner only) | [`MAINTAINING.md`](MAINTAINING.md) |
 
@@ -78,7 +86,7 @@ All 99 styles · 全部风格:
    - anything missing on their machine: before you ask, run `sh plugin/skills/lemo-opuscar/scripts/setup.sh` from the library root (no arguments: it takes seconds and lists every missing system tool at once) and include what it reports. Start `… setup.sh deps` (core only) in the background, if it isn't already running: it takes a few minutes the first time. Add the voice and music tiers later, only if the film needs them (TECHNIQUE.md §1);
    - for a style marked ✦, how they will make the images, but only when the image check below fails.
 
-   **A style marked ✦ draws with an image generator** (its `style.json` says `"needs": ["image-generation"]`). Run `python3 core/image/gen_image.py --check` from the library root before you write the questions, next to `setup.sh`. If it fails, put its reason and the question in the same message: what will they make the images with instead (another image API or app, or their own drawings; you give them the prompts and the file names)? With no image generator at all, tell them plainly that a film in this style can't start, and offer two or three other styles that fit their topic. Never draw the characters in code as a stand-in.
+   **A style marked ✦ draws with an image generator** (its `style.json` says `"needs": ["image-generation"]`). Run `python3 core/image/gen_image_gcp.py --check` from the library root before you write the questions, next to `setup.sh`. If it fails, put its reason and the question in the same message: what will they make the images with instead (another image API or app, or their own drawings; you give them the prompts and the file names)? With no image generator at all, tell them plainly that a film in this style can't start, and offer two or three other styles that fit their topic. Never draw the characters in code as a stand-in.
 
    Skip what their request already answers. Wait for the reply, fill every other gap with a sensible default, sum up the brief in a few lines and start. Don't come back with more questions.
 2. **Treatment.** Write `TREATMENT.md` in the project folder (DIRECTOR.md §4), before you open the demo (an Edit & Documentary style gathers its material first: **Treatment first** above).
